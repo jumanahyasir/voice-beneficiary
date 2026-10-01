@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة | صوت المستفيد</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f1e8;
+            color: #3b171f;
+        }
+
+        .header {
+            background: #641f2b;
+            color: white;
+            padding: 22px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .header span {
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 0 25px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #777;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat {
+            background: white;
+            padding: 22px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(59, 23, 31, 0.08);
+        }
+
+        .stat h3 {
+            margin: 0 0 10px;
+            font-size: 15px;
+            color: #777;
+        }
+
+        .stat strong {
+            font-size: 28px;
+            color: #641f2b;
+        }
+
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(59, 23, 31, 0.08);
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title h2 {
+            margin: 0;
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: white;
+            font-size: 14px;
+        }
+
+        .opinion {
+            border: 1px solid #eee;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: 0.2s;
+        }
+
+        .opinion:hover {
+            box-shadow: 0 5px 18px rgba(59, 23, 31, 0.08);
+        }
+
+        .opinion-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .opinion-number {
+            font-weight: bold;
+            color: #641f2b;
+        }
+
+        .badge {
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .urgent {
+            background: #ffe4e4;
+            color: #b42318;
+        }
+
+        .normal {
+            background: #eee;
+            color: #666;
+        }
+
+        .opinion-text {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .detail {
+            background: #fafafa;
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .detail small {
+            display: block;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .detail strong {
+            font-size: 13px;
+        }
+
+        .status-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .status-row label {
+            font-weight: bold;
+        }
+
+        .status-row select {
+            max-width: 220px;
+        }
+
+        .logout {
+            color: white;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.5);
+            padding: 9px 15px;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        .logout:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        @media (max-width: 900px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filters {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 18px;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+
+            .stats,
+            .filters,
+            .details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <h1>صوت المستفيد</h1>
+            <span>لوحة تحكم الإدارة</span>
+        </div>
+
+        <a href="admin-login.html" class="logout">
+            تسجيل الخروج
+        </a>
+    </header>
+
+    <main class="container">
+
+        <div class="welcome">
+            <h2>آراء الطلاب والمعلمين</h2>
+            <p>إدارة ومتابعة آراء المستفيدين من المنصة</p>
+        </div>
+
+        <!-- الإحصائيات -->
+
+        <div class="stats">
+
+            <div class="stat">
+                <h3>إجمالي الآراء</h3>
+                <strong>128</strong>
+            </div>
+
+            <div class="stat">
+                <h3>لم تتم المعالجة</h3>
+                <strong>24</strong>
+            </div>
+
+            <div class="stat">
+                <h3>قيد المعالجة</h3>
+                <strong>31</strong>
+            </div>
+
+            <div class="stat">
+                <h3>تم التنفيذ</h3>
+                <strong>73</strong>
+            </div>
+
+        </div>
+
+
+        <!-- الآراء -->
+
+        <section class="section">
+
+            <div class="section-title">
+                <h2>الآراء الواردة</h2>
+            </div>
+
+            <!-- التصنيف -->
+
+            <div class="filters">
+
+                <select>
+                    <option>كل الكتّاب</option>
+                    <option>طالب</option>
+                    <option>معلم</option>
+                </select>
+
+                <select>
+                    <option>كل درجات الأهمية</option>
+                    <option>عاجلة</option>
+                    <option>عالية</option>
+                    <option>متوسطة</option>
+                    <option>منخفضة</option>
+                </select>
+
+                <select>
+                    <option>كل المجالات</option>
+                    <option>أكاديمي</option>
+                    <option>المرافق</option>
+                    <option>الأنشطة</option>
+                    <option>التقنية</option>
+                    <option>الخدمات</option>
+                </select>
+
+                <select>
+                    <option>كل الأنواع</option>
+                    <option>اقتراح</option>
+                    <option>شكوى</option>
+                    <option>ملاحظة</option>
+                    <option>شكر</option>
+                </select>
+
+            </div>
+
+
+            <!-- الرأي الأول -->
+
+            <div class="opinion">
+
+                <div class="opinion-top">
+
+                    <span class="opinion-number">
+                        رأي #00128
+                    </span>
+
+                    <span class="badge urgent">
+                        🚨 تدخل سريع
+                    </span>
+
+                </div>
+
+                <div class="opinion-text">
+                    أقترح إضافة أماكن مظللة للطالبات في الساحة الخارجية، خصوصًا
+                    خلال فترة الظهيرة.
+                </div>
+
+                <div class="details">
+
+                    <div class="detail">
+                        <small>الكاتب</small>
+                        <strong>طالبة</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>الأهمية</small>
+                        <strong>عالية</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>المجال</small>
+                        <strong>المرافق</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>النوع</small>
+                        <strong>اقتراح</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>التدخل السريع</small>
+                        <strong>مطلوب</strong>
+                    </div>
+
+                </div>
+
+                <div class="status-row">
+
+                    <label>حالة الرأي:</label>
+
+                    <select>
+                        <option>لم يستلم بعد</option>
+                        <option selected>تم الاستلام</option>
+                        <option>قيد المراجعة</option>
+                        <option>قيد المعالجة</option>
+                        <option>تم التنفيذ</option>
+                        <option>تعذر التنفيذ</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- الرأي الثاني -->
+
+            <div class="opinion">
+
+                <div class="opinion-top">
+
+                    <span class="opinion-number">
+                        رأي #00127
+                    </span>
+
+                    <span class="badge normal">
+                        عادي
+                    </span>
+
+                </div>
+
+                <div class="opinion-text">
+                    أتمنى زيادة الأنشطة الطلابية التي تساعد على تنمية مهارات
+                    الطالبات خارج المنهج الدراسي.
+                </div>
+
+                <div class="details">
+
+                    <div class="detail">
+                        <small>الكاتب</small>
+                        <strong>طالبة</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>الأهمية</small>
+                        <strong>متوسطة</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>المجال</small>
+                        <strong>الأنشطة</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>النوع</small>
+                        <strong>اقتراح</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>التدخل السريع</small>
+                        <strong>غير مطلوب</strong>
+                    </div>
+
+                </div>
+
+                <div class="status-row">
+
+                    <label>حالة الرأي:</label>
+
+                    <select>
+                        <option>لم يستلم بعد</option>
+                        <option>تم الاستلام</option>
+                        <option>قيد المراجعة</option>
+                        <option selected>قيد المعالجة</option>
+                        <option>تم التنفيذ</option>
+                        <option>تعذر التنفيذ</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- الرأي الثالث -->
+
+            <div class="opinion">
+
+                <div class="opinion-top">
+
+                    <span class="opinion-number">
+                        رأي #00126
+                    </span>
+
+                    <span class="badge normal">
+                        عادي
+                    </span>
+
+                </div>
+
+                <div class="opinion-text">
+                    أشكر إدارة المدرسة على تنظيم الفعاليات والبرامج التي أقيمت
+                    هذا الفصل.
+                </div>
+
+                <div class="details">
+
+                    <div class="detail">
+                        <small>الكاتب</small>
+                        <strong>معلم</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>الأهمية</small>
+                        <strong>منخفضة</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>المجال</small>
+                        <strong>عام</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>النوع</small>
+                        <strong>شكر</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>التدخل السريع</small>
+                        <strong>غير مطلوب</strong>
+                    </div>
+
+                </div>
+
+                <div class="status-row">
+
+                    <label>حالة الرأي:</label>
+
+                    <select>
+                        <option>لم يستلم بعد</option>
+                        <option>تم الاستلام</option>
+                        <option>قيد المراجعة</option>
+                        <option>قيد المعالجة</option>
+                        <option selected>تم التنفيذ</option>
+                        <option>تعذر التنفيذ</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+<script>
+const allOpinions =
+    JSON.parse(localStorage.getItem("sawtAlMustafeedOpinions")) || [];
+
+const adminRegion = localStorage.getItem("adminRegion");
+
+const opinions = allOpinions.filter(opinion => {
+    return opinion.region === adminRegion;
+});
+const section = document.querySelector(".section");
+
+if (opinions.length > 0) {
+
+    // نخلي الآراء الجديدة تظهر أولاً
+    opinions.forEach(opinion => {
+
+        const opinionBox = document.createElement("div");
+        opinionBox.className = "opinion";
+
+         opinionBox.innerHTML = `
+            <div class="opinion-top">
+                <span class="opinion-number">
+                    رأي #${opinion.id}
+                </span>
+                <span class="badge ${opinion.fastIntervention ? "urgent" : "normal"}">
+                    ${opinion.fastIntervention ? "🚨 تدخل سريع" : "عادي"}
+                </span>
+            </div>
+
+            <div class="opinion-text">
+                <strong>${opinion.title}</strong><br>
+                ${opinion.details}
+            </div>
+
+            <div class="details">
+                <div class="detail"><small>الكاتب</small><strong>${opinion.privacy === "named" ? opinion.name : "مجهول"}</strong></div>
+                <div class="detail"><small>المنطقة</small><strong>${opinion.region}</strong></div>
+                <div class="detail"><small>الأهمية</small><strong>${opinion.importance}</strong></div>
+                <div class="detail"><small>المجال</small><strong>${opinion.field}</strong></div>
+                <div class="detail"><small>النوع</small><strong>${opinion.opinionType}</strong></div>
+            </div>
+
+            <div class="status-row">
+                <label>حالة الرأي:</label>
+                <select onchange="updateStatus('${opinion.id}', this.value)">
+                    <option ${opinion.status === "لم يستلم بعد" ? "selected" : ""}>لم يستلم بعد</option>
+                    <option ${opinion.status === "تم الاستلام" ? "selected" : ""}>تم الاستلام</option>
+                    <option ${opinion.status === "قيد المراجعة" ? "selected" : ""}>قيد المراجعة</option>
+                    <option ${opinion.status === "قيد المعالجة" ? "selected" : ""}>قيد المعالجة</option>
+                    <option ${opinion.status === "تم التنفيذ" ? "selected" : ""}>تم التنفيذ</option>
+                    <option ${opinion.status === "تعذر التنفيذ" ? "selected" : ""}>تعذر التنفيذ</option>
+                </select>
+            </div>
+
+            <!-- صندوق سبب تعذر التنفيذ (يظهر فقط إذا كانت الحالة تعذر التنفيذ) -->
+            <div id="reason-box-${opinion.id}" style="display: ${opinion.status === 'تعذر التنفيذ' ? 'block' : 'none'}; margin-top: 15px; padding-top: 15px; border-top: 1px dashed #eee;">
+                <label style="display: block; font-weight: bold; margin-bottom: 8px; font-size: 14px; color: #b42318;">سبب تعذر التنفيذ / الرفض:</label>
+                <textarea id="reason-${opinion.id}" placeholder="اكتب السبب هنا ليظهر للطالب (مثال: لا توجد ميزانية حالياً)..." style="width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #ddd; font-family: inherit; font-size: 14px; min-height: 60px; resize: vertical;">${opinion.rejectionReason || ''}</textarea>
+            <button type="button"onclick="saveReason('${opinion.id}')" style="margin-top: 10px; padding: 8px 20px; background: #641f2b; color: white; border: none; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: bold;">حفظ السبب وإرساله للطالب</button>
+            </div>
+        `;
+
+        // نحط الرأي الجديد في بداية قائمة الآراء
+        section.appendChild(opinionBox);
+    });
+}
+
+
+function updateStatus(id, newStatus) {
+    let opinions = JSON.parse(localStorage.getItem("sawtAlMustafeedOpinions")) || [];
+    // استخدمنا == لضمان التطابق
+    const opinion = opinions.find(item => item.id == id);
+    const reasonBox = document.getElementById(`reason-box-${id}`);
+
+    if (opinion) {
+        opinion.status = newStatus;
+        
+        // إظهار أو إخفاء صندوق السبب بناءً على الحالة
+        if (newStatus === "تعذر التنفيذ") {
+            if(reasonBox) reasonBox.style.display = "block";
+        } else {
+            if(reasonBox) reasonBox.style.display = "none";
+        }
+
+        localStorage.setItem("sawtAlMustafeedOpinions", JSON.stringify(opinions));
+    }
+
+    alert("تم تحديث حالة الرأي ✅");
+}
+
+// دالة جديدة لحفظ سبب الرفض
+function saveReason(id) {
+    let opinions = JSON.parse(localStorage.getItem("sawtAlMustafeedOpinions")) || [];
+    const opinion = opinions.find(item => item.id == id); 
+    const reasonInput = document.getElementById("reason-" + id);
+
+    if (opinion && reasonInput) {
+        opinion.rejectionReason = reasonInput.value;
+        localStorage.setItem("sawtAlMustafeedOpinions", JSON.stringify(opinions));
+        alert("تم حفظ السبب بنجاح، وسيظهر الآن للطالب ✅");
+    } else {
+        alert("عذراً، حدث خطأ أثناء الحفظ. تأكد من تحديث الصفحة والمحاولة مرة أخرى.");
+    }
+}
+</script>
+
+</body>
+</html>

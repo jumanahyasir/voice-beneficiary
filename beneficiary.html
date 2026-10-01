@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>شاركنا رأيك | صوت المستفيد</title>
+
+    <!-- خط Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- ملف التنسيق -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body class="beneficiary-page">
+
+
+    <!-- =====================================
+         Header
+    ====================================== -->
+
+    <header class="form-header">
+
+        <div class="container form-nav">
+
+            <!-- Logo -->
+
+            <a href="index.html" class="logo">
+
+                <div class="logo-icon">
+
+                    <i class="fa-solid fa-bullhorn"></i>
+
+                </div>
+
+
+                <div class="logo-text">
+
+                    <h1>
+                        صوت المستفيد
+                    </h1>
+
+                    <span>
+                        رأيك يصنع الفرق
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <!-- العودة -->
+
+            <a href="index.html" class="back-home">
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+                <span>
+                    العودة للرئيسية
+                </span>
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================
+         Main
+    ====================================== -->
+
+    <main class="opinion-main">
+
+        <div class="container opinion-container">
+
+
+            <!-- عنوان الصفحة -->
+
+            <div class="opinion-intro">
+
+                <span class="opinion-badge">
+
+                    <i class="fa-regular fa-message"></i>
+
+                    صوتك مهم
+
+                </span>
+
+
+                <h2>
+                    شاركنا رأيك
+                </h2>
+
+
+                <p>
+                    رأيك يساعدنا على معرفة ما يحتاج إلى تحسين
+                    واتخاذ قرارات أفضل.
+                </p>
+
+            </div>
+
+
+
+            <!-- =================================
+                 Form
+            ================================== -->
+
+            <form
+                class="opinion-form"
+                id="opinionForm"
+            >
+
+
+                <!-- =============================
+                     1 - نوع المستخدم
+                ============================== -->
+
+                <div class="form-section">
+
+                    <div class="form-section-title">
+
+                        <span class="section-number">
+                            1
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                أنت
+                            </h3>
+
+                            <p>
+                                اختر صفتك
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="choice-grid two-options">
+
+
+                        <!-- طالب -->
+
+                        <label class="choice-card">
+
+                            <input
+                                type="radio"
+                                name="userType"
+                                value="student"
+                                required
+                            >
+
+                            <span class="choice-content">
+
+                                <span class="choice-icon">
+
+                                    <i class="fa-solid fa-graduation-cap"></i>
+
+                                </span>
+
+                                <strong>
+                                    طالب
+                                </strong>
+
+                            </span>
+
+                        </label>
+
+
+                        <!-- معلم -->
+
+                        <label class="choice-card">
+
+                            <input
+                                type="radio"
+                                name="userType"
+                                value="teacher"
+                            >
+
+                            <span class="choice-content">
+
+                                <span class="choice-icon">
+
+                                    <i class="fa-solid fa-chalkboard-user"></i>
+
+                                </span>
+
+                                <strong>
+                                    معلم
+                                </strong>
+
+                            </span>
+
+                        </label>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =============================
+                     2 - المنطقة
+                ============================== -->
+
+                <div class="form-section">
+
+                    <div class="form-section-title">
+
+                        <span class="section-number">
+                            2
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                المنطقة التعليمية
+                            </h3>
+
+                            <p>
+                                حدد المنطقة التابعة لك
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="select-wrapper">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+
+                        <select
+                            name="region"
+                            id="region"
+                            required
+                        >
+
+                            <option value="">
+                                اختر المنطقة التعليمية
+                            </option>
+
+                            <option value="makkah">
+                                مكة المكرمة
+                            </option>
+
+                            <option value="riyadh">
+                                الرياض
+                            </option>
+
+                            <option value="madinah">
+                                المدينة المنورة
+                            </option>
+
+                            <option value="eastern">
+                                المنطقة الشرقية
+                            </option>
+
+                            <option value="asir">
+                                عسير
+                            </option>
+
+                            <option value="qassim">
+                                القصيم
+                            </option>
+
+                            <option value="tabuk">
+                                تبوك
+                            </option>
+
+                            <option value="hail">
+                                حائل
+                            </option>
+
+                            <option value="jazan">
+                                جازان
+                            </option>
+
+                            <option value="najran">
+                                نجران
+                            </option>
+
+                            <option value="bahah">
+                                الباحة
+                            </option>
+
+                            <option value="jouf">
+                                الجوف
+                            </option>
+
+                            <option value="northern">
+                                الحدود الشمالية
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =============================
+                     3 - نوع الرأي
+                ============================== -->
+
+                <div class="form-section">
+
+                    <div class="form-section-title">
+
+                        <span class="section-number">
+                            3
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                نوع الرأي
+                            </h3>
+
+                            <p>
+                                ماذا تريد أن تشاركنا؟
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="choice-grid opinion-types">
+
+
+                        <!-- اقتراح -->
+
+                        <label class="choice-card">
+
+                            <input
+                                type="radio"
+                                name="opinionType"
+                                value="suggestion"
+                                required
+                            >
+
+                            <span class="choice-content">
+
+                                <span class="choice-icon">
+
+                                    <i class="fa-regular fa-lightbulb"></i>
+
+                                </span>
+
+                                <strong>
+                                    اقتراح
+                                </strong>
+
+                            </span>
+
+                        </label>
+
+
+                        <!-- شكوى -->
+
+                        <label class="choice-card">
+
+                            <input
+                                type="radio"
+                                name="opinionType"
+                                value="complaint"
+                            >
+
+                            <span class="choice-content">
+
+                                <span class="choice-icon">
+
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                                </span>
+
+                                <strong>
+                                    شكوى
+                                </strong>
+
+                            </span>
+
+                        </label>
+
+
+                        <!-- ملاحظة -->
+
+                        <label class="choice-card">
+
+                            <input
+                                type="radio"
+                                name="opinionType"
+                                value="note"
+                            >
+
+                            <span class="choice-content">
+
+                                <span class="choice-icon">
+
+                                    <i class="fa-regular fa-clipboard"></i>
+
+                                </span>
+
+                                <strong>
+                                    ملاحظة
+                                </strong>
+
+                            </span>
+
+                        </label>
+
+
+                        <!-- إشادة -->
+
+                        <label class="choice-card">
+
+                            <input
+                                type="radio"
+                                name="opinionType"
+                                value="praise"
+                            >
+
+                            <span class="choice-content">
+
+                                <span class="choice-icon">
+
+                                    <i class="fa-regular fa-heart"></i>
+
+                                </span>
+
+                                <strong>
+                                    إشادة
+                                </strong>
+
+                            </span>
+
+                        </label>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =============================
+                     4 - المجال
+                ============================== -->
+
+                <div class="form-section">
+
+                    <div class="form-section-title">
+
+                        <span class="section-number">
+                            4
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                المجال
+                            </h3>
+
+                            <p>
+                                اختر المجال المتعلق برأيك
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="choice-grid field-grid">
+
+
+                        <!-- أكاديمي -->
+
+                        <label class="choice-card">
+
+                            <input
+                                type="radio"
+                                name="field"
+                                value="academic"
+                                required
+                            >
+
+                            <span class="choice-content">
+
+                                <span class="choice-icon">
+                                    <i class="fa-solid fa-book-open"></i>
+                                </span>
+
+                                <strong>
+                                    أكاديمي
+                                </strong>
+
+                            </span>
+
+                        </label>
+
+
+                        <!-- مرافق -->
+
+                        <label class="choice-card">
+
+                            <input
+                                type="radio"
+                                name="field"
+                                value="facilities"
+                            >
+
+                            <span class="choice-content">
+
+                                <span class="choice-icon">
+                                    <i class="fa-regular fa-building"></i>
+                                </span>
+
+                                <strong>
+                                    مرافق
+                                </strong>
+
+                            </span>
+
+                        </label>
+
+
+                        <!-- أنشطة -->
+
+                        <label class="choice-card">
+
+                            <input
+                                type="radio"
+                                name="field"
+                                value="activities"
+                            >
+
+                            <span class="choice-content">
+
+                                <span class="choice-icon">
+                                    <i class="fa-solid fa-person-running"></i>
+                                </span>
+
+                                <strong>
+                                    أنشطة
+                                </strong>
+
+                            </span>
+
+                        </label>
+
+
+                        <!-- مقصف -->
+
+                        <label class="choice-card">
+
+                            <input
+                                type="radio"
+                                name="field"
+                                value="cafeteria"
+                            >
+
+                            <span class="choice-content">
+
+                                <span class="choice-icon">
+                                    <i class="fa-solid fa-utensils"></i>
+                                </span>
+
+                                <strong>
+                                    مقصف
+                                </strong>
+
+                            </span>
+
+                        </label>
+
+
+                        <!-- تقنية -->
+
+                        <label class="choice-card">
+
+                            <input
+                                type="radio"
+                                name="field"
+                                value="technology"
+                            >
+
+                            <span class="choice-content">
+
+                                <span class="choice-icon">
+                                    <i class="fa-solid fa-laptop"></i>
+                                </span>
+
+                                <strong>
+                                    تقنية
+                                </strong>
+
+                            </span>
+
+                        </label>
+
+
+                        <!-- نظافة -->
+
+                        <label class="choice-card">
+
+                            <input
+                                type="radio"
+                                name="field"
+                                value="cleanliness"
+                            >
+
+                            <span class="choice-content">
+
+                                <span class="choice-icon">
+                                    <i class="fa-solid fa-broom"></i>
+                                </span>
+
+                                <strong>
+                                    نظافة
+                                </strong>
+
+                            </span>
+
+                        </label>
+
+
+                        <!-- انضباط -->
+
+                        <label class="choice-card">
+
+                            <input
+                                type="radio"
+                                name="field"
+                                value="discipline"
+                            >
+
+                            <span class="choice-content">
+
+                                <span class="choice-icon">
+                                    <i class="fa-solid fa-user-check"></i>
+                                </span>
+
+                                <strong>
+                                    انضباط
+                                </strong>
+
+                            </span>
+
+                        </label>
+
+
+                        <!-- تعامل إداري -->
+
+                        <label class="choice-card">
+
+                            <input
+                                type="radio"
+                                name="field"
+                                value="administration"
+                            >
+
+                            <span class="choice-content">
+
+                                <span class="choice-icon">
+                                    <i class="fa-solid fa-people-roof"></i>
+                                </span>
+
+                                <strong>
+                                    تعامل إداري
+                                </strong>
+
+                            </span>
+
+                        </label>
+
+
+                        <!-- أخرى -->
+
+                        <label class="choice-card">
+
+                            <input
+                                type="radio"
+                                name="field"
+                                value="other"
+                            >
+
+                            <span class="choice-content">
+
+                                <span class="choice-icon">
+                                    <i class="fa-solid fa-ellipsis"></i>
+                                </span>
+
+                                <strong>
+                                    أخرى
+                                </strong>
+
+                            </span>
+
+                        </label>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =============================
+                     5 - درجة الأهمية
+                ============================== -->
+
+                <div class="form-section">
+
+                    <div class="form-section-title">
+
+                        <span class="section-number">
+                            5
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                درجة الأهمية
+                            </h3>
+
+                            <p>
+                                كيف تقيّم أهمية الموضوع؟
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="importance-grid">
+
+
+                        <!-- عادي -->
+
+                        <label class="importance-card normal">
+
+                            <input
+                                type="radio"
+                                name="importance"
+                                value="normal"
+                                required
+                            >
+
+                            <span>
+
+                                <span class="importance-dot"></span>
+
+                                <strong>
+                                    عادي
+                                </strong>
+
+                                <small>
+                                    لا يحتاج معالجة سريعة
+                                </small>
+
+                            </span>
+
+                        </label>
+
+
+                        <!-- مهم -->
+
+                        <label class="importance-card important">
+
+                            <input
+                                type="radio"
+                                name="importance"
+                                value="important"
+                            >
+
+                            <span>
+
+                                <span class="importance-dot"></span>
+
+                                <strong>
+                                    مهم
+                                </strong>
+
+                                <small>
+                                    يحتاج اهتمامًا قريبًا
+                                </small>
+
+                            </span>
+
+                        </label>
+
+
+                        <!-- عاجل -->
+
+                        <label class="importance-card urgent">
+
+                            <input
+                                type="radio"
+                                name="importance"
+                                value="urgent"
+                            >
+
+                            <span>
+
+                                <span class="importance-dot"></span>
+
+                                <strong>
+                                    عاجل
+                                </strong>
+
+                                <small>
+                                    يحتاج مراجعة بأقرب وقت
+                                </small>
+
+                            </span>
+
+                        </label>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =============================
+                     التدخل السريع
+                ============================== -->
+
+                <div class="form-section">
+
+                    <div class="quick-intervention">
+
+
+                        <div class="quick-info">
+
+                            <div class="quick-icon">
+
+                                <i class="fa-solid fa-bolt"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <h3>
+                                    هل يحتاج الموضوع إلى تدخل سريع؟
+                                </h3>
+
+                                <p>
+                                    فعّل هذا الخيار إذا كنت ترى أن
+                                    الموضوع يحتاج انتباه الإدارة بشكل سريع.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Switch -->
+
+                        <label class="switch">
+
+                            <input
+                                type="checkbox"
+                                name="fastIntervention"
+                                id="fastIntervention"
+                            >
+
+                            <span class="slider"></span>
+
+                        </label>
+
+
+                    </div>
+
+
+                    <div
+                        class="quick-notice"
+                        id="quickNotice"
+                    >
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        <span>
+                            سيتم تنبيه الإدارة عند استلام الرأي،
+                            وتقوم الإدارة بتحديد الأولوية النهائية
+                            بعد مراجعة الموضوع.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =============================
+                     6 - تفاصيل الرأي
+                ============================== -->
+
+                <div class="form-section">
+
+                    <div class="form-section-title">
+
+                        <span class="section-number">
+                            6
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                تفاصيل الرأي
+                            </h3>
+
+                            <p>
+                                اشرح لنا الموضوع بشكل واضح
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- العنوان -->
+
+                    <div class="input-group">
+
+                        <label for="opinionTitle">
+                            عنوان مختصر
+                        </label>
+
+                        <input
+                            type="text"
+                            id="opinionTitle"
+                            name="opinionTitle"
+                            maxlength="80"
+                            placeholder="مثال: زيادة أماكن الجلوس في الفناء"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- التفاصيل -->
+
+                    <div class="input-group">
+
+                        <div class="textarea-label">
+
+                            <label for="opinionDetails">
+                                اكتب رأيك
+                            </label>
+
+                            <span id="characterCount">
+                                0 / 500
+                            </span>
+
+                        </div>
+
+
+                        <textarea
+                            id="opinionDetails"
+                            name="opinionDetails"
+                            maxlength="500"
+                            rows="7"
+                            placeholder="اكتب تفاصيل اقتراحك أو ملاحظتك هنا..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =============================
+                     7 - الخصوصية
+                ============================== -->
+
+                <div class="form-section">
+
+                    <div class="form-section-title">
+
+                        <span class="section-number">
+                            7
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                خصوصية المشاركة
+                            </h3>
+
+                            <p>
+                                اختر الطريقة المناسبة لإرسال رأيك
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="privacy-grid">
+
+
+                        <!-- بالاسم -->
+
+                        <label class="privacy-card">
+
+                            <input
+                                type="radio"
+                                name="privacy"
+                                value="named"
+                                required
+                            >
+
+                            <span class="privacy-content">
+
+                                <i class="fa-regular fa-user"></i>
+
+                                <span>
+
+                                    <strong>
+                                        إرسال باسمي
+                                    </strong>
+
+                                    <small>
+                                        يظهر اسمك للإدارة
+                                    </small>
+
+                                </span>
+
+                            </span>
+
+                        </label>
+
+
+                        <!-- سري -->
+
+                        <label class="privacy-card">
+
+                            <input
+                                type="radio"
+                                name="privacy"
+                                value="private"
+                            >
+
+                            <span class="privacy-content">
+
+                                <i class="fa-solid fa-shield-halved"></i>
+
+                                <span>
+
+                                    <strong>
+                                        إرسال بسرية
+                                    </strong>
+
+                                    <small>
+                                        لا تظهر هويتك أثناء معالجة الرأي
+                                    </small>
+
+                                </span>
+
+                            </span>
+
+                        </label>
+<div id="nameField" style="display:none; margin-top:20px;">
+    <label for="userName" style="display:block; margin-bottom:8px; font-weight:bold;">
+        الاسم
+    </label>
+
+    <input
+        type="text"
+        id="userName"
+        name="userName"
+        placeholder="اكتب اسمك"
+        style="width:100%; padding:14px; border:1px solid #ddd; border-radius:12px; font-size:16px;"
+    >
+</div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =============================
+                     Submit
+                ============================== -->
+
+                <div class="submit-area">
+
+
+                    <div class="submit-security">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <span>
+                            يتم التعامل مع مشاركتك بخصوصية
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="submit-opinion-btn"
+                    >
+
+                        <span>
+                            إرسال الرأي
+                        </span>
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                    </button>
+
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =====================================
+         Success Popup
+    ====================================== -->
+
+    <div
+        class="success-overlay"
+        id="successOverlay"
+    >
+
+        <div class="success-box">
+
+
+            <div class="success-icon">
+
+                <i class="fa-solid fa-check"></i>
+
+            </div>
+
+
+            <h2>
+                شكرًا لمشاركتك
+            </h2>
+
+
+            <p>
+                تم استلام رأيك بنجاح
+            </p>
+
+
+            <div class="ticket-number">
+
+                <span>
+                    رقم المتابعة
+                </span>
+
+                <strong id="ticketNumber">
+                    #SV-0000
+                </strong>
+
+            </div>
+
+
+            <small>
+                احتفظ برقم المتابعة لمعرفة
+                ما حدث على رأيك لاحقًا.
+            </small>
+
+
+            <button
+    type="button"
+    id="closeSuccess"
+    class="success-button"
+>
+    تم
+</button>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+<script>
+const privacyOptions = document.querySelectorAll('input[name="privacy"]');
+const nameField = document.getElementById("nameField");
+const userName = document.getElementById("userName");
+
+privacyOptions.forEach(option => {
+    option.addEventListener("change", function () {
+
+        if (this.value === "named") {
+            nameField.style.display = "block";
+            userName.required = true;
+        } else {
+            nameField.style.display = "none";
+            userName.required = false;
+            userName.value = "";
+        }
+
+    });
+});
+
+document.getElementById("opinionForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const userType = document.querySelector('input[name="userType"]:checked').value;
+    const region = document.getElementById("region").value;
+    const opinionType = document.querySelector('input[name="opinionType"]:checked').value;
+    const field = document.querySelector('input[name="field"]:checked').value;
+    const importance = document.querySelector('input[name="importance"]:checked').value;
+    const fastIntervention = document.getElementById("fastIntervention").checked;
+    const title = document.getElementById("opinionTitle").value;
+    const details = document.getElementById("opinionDetails").value;
+    const privacy = document.querySelector('input[name="privacy"]:checked').value;
+
+    const name = privacy === "named"
+        ? userName.value
+        : "مجهول";
+
+    const opinionNumber =
+        "SV-" + Date.now().toString().slice(-6);
+
+    const opinion = {
+        id: opinionNumber,
+        userType: userType,
+        name: name,
+        region: region,
+        opinionType: opinionType,
+        field: field,
+        importance: importance,
+        fastIntervention: fastIntervention,
+        title: title,
+        details: details,
+        privacy: privacy,
+        status: "تم الاستلام",
+        date: new Date().toLocaleString("ar-SA")
+    };
+
+    let opinions =
+        JSON.parse(localStorage.getItem("sawtAlMustafeedOpinions")) || [];
+
+    opinions.unshift(opinion);
+
+    localStorage.setItem(
+        "sawtAlMustafeedOpinions",
+        JSON.stringify(opinions)
+    );
+
+    document.getElementById("ticketNumber").textContent =
+        "#" + opinionNumber;
+
+document.getElementById("successOverlay").classList.add("show");
+
+});
+</script>
+</body>
+
+</html>
