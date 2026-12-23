@@ -352,6 +352,12 @@
                 </strong>
                 <p id="resultReason" style="margin: 0; color: #5a1515; line-height: 1.6; font-size: 15px;"></p>
             </div>
+            <div id="objectionBox" style="display: none; margin-top: 20px; padding: 20px; background: #faf7f2; border: 1px solid #eadfce; border-radius: 14px;">
+                <label for="objectionText">اعتراض</label>
+                <textarea id="objectionText" rows="4" placeholder="إذا لم يعجبك التنفيذ، اكتب اعتراضك هنا..." style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 12px; font-family: inherit; font-size: 15px; resize: vertical;"></textarea>
+                <button type="button" id="objectionButton">إرسال الاعتراض</button>
+                <p id="objectionMessage" role="status" style="margin: 10px 0 0; color: #641f2b;"></p>
+            </div>
         </div>
 
 
@@ -490,8 +496,37 @@ const rejectionBox = document.getElementById("rejectionBox");
         } else {
             rejectionBox.style.display = "none";
         }
+        const objectionBox = document.getElementById("objectionBox");
+        objectionBox.style.display =
+            opinion.status === "تم التنفيذ" ? "block" : "none";
+        document.getElementById("objectionText").value = opinion.objection || "";
+        document.getElementById("objectionMessage").textContent =
+            opinion.objection ? "تم إرسال اعتراضك، ويمكنك تعديله وإرساله مرة أخرى." : "";
     }
 );
+
+
+document.getElementById("objectionButton").addEventListener("click", function() {
+
+    const id = document.getElementById("resultTicket").textContent;
+    const text = document.getElementById("objectionText").value.trim();
+    const message = document.getElementById("objectionMessage");
+
+    if (!text) {
+        message.textContent = "اكتب اعتراضك أولًا.";
+        return;
+    }
+
+    const opinions = JSON.parse(localStorage.getItem("sawtAlMustafeedOpinions")) || [];
+    const opinion = opinions.find(item => String(item.id) === id);
+
+    if (opinion) {
+        opinion.objection = text;
+        localStorage.setItem("sawtAlMustafeedOpinions", JSON.stringify(opinions));
+        message.textContent = "تم إرسال اعتراضك ✅";
+    }
+
+});
 
 
 /*

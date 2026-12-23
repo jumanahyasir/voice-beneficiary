@@ -4759,3 +4759,9 @@ success-button {
     cursor: pointer !important;
     box-sizing: border-box !important;
 }
+
+/* Footer credits */
+.footer-school span {
+    line-height: 2;
+    text-align: center;
+}

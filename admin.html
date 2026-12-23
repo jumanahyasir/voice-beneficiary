@@ -588,6 +588,11 @@ if (opinions.length > 0) {
                 <div class="detail"><small>النوع</small><strong>${opinion.opinionType}</strong></div>
             </div>
 
+            <div class="objection" style="display: none; margin-top: 12px; padding: 12px; background: #fff5f5; border-radius: 10px;">
+                <strong>اعتراض المستفيد:</strong>
+                <p style="margin: 6px 0 0;"></p>
+            </div>
+
             <div class="status-row">
                 <label>حالة الرأي:</label>
                 <select onchange="updateStatus('${opinion.id}', this.value)">
@@ -607,6 +612,12 @@ if (opinions.length > 0) {
             <button type="button"onclick="saveReason('${opinion.id}')" style="margin-top: 10px; padding: 8px 20px; background: #641f2b; color: white; border: none; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: bold;">حفظ السبب وإرساله للطالب</button>
             </div>
         `;
+
+        if (opinion.objection) {
+            const objection = opinionBox.querySelector(".objection");
+            objection.style.display = "block";
+            objection.querySelector("p").textContent = opinion.objection;
+        }
 
         // نحط الرأي الجديد في بداية قائمة الآراء
         section.appendChild(opinionBox);
