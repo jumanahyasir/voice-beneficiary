@@ -473,13 +473,13 @@ trackForm.addEventListener(
         document.getElementById(
             "resultOpinionType"
         ).textContent =
-            opinion.opinionType || "—";
+            ({suggestion:"اقتراح", complaint:"شكوى", note:"ملاحظة", praise:"إشادة"})[opinion.opinionType] || opinion.opinionType || "—";
 
 
         document.getElementById(
             "resultField"
         ).textContent =
-            opinion.field || "—";
+            ({academic:"أكاديمي", facilities:"المرافق", activities:"الأنشطة", cafeteria:"المقصف", technology:"التقنية", cleanliness:"النظافة", discipline:"الانضباط", administration:"الإدارة", other:"أخرى"})[opinion.field] || opinion.field || "—";
 
 
         document.getElementById(

@@ -304,44 +304,42 @@
             <!-- التصنيف -->
 
             <div class="filters">
-
-                <select>
-                    <option>كل الكتّاب</option>
-                    <option>طالب</option>
-                    <option>معلم</option>
-                </select>
-
-                <select>
-                    <option>كل درجات الأهمية</option>
-                    <option>عاجلة</option>
-                    <option>عالية</option>
-                    <option>متوسطة</option>
-                    <option>منخفضة</option>
-                </select>
-
-                <select>
-                    <option>كل المجالات</option>
-                    <option>أكاديمي</option>
-                    <option>المرافق</option>
-                    <option>الأنشطة</option>
-                    <option>التقنية</option>
-                    <option>الخدمات</option>
-                </select>
-
-                <select>
-                    <option>كل الأنواع</option>
-                    <option>اقتراح</option>
-                    <option>شكوى</option>
-                    <option>ملاحظة</option>
-                    <option>شكر</option>
-                </select>
-
-            </div>
+<select class="filter" data-key="userType">
+<option value="">كل الكتّاب</option>
+<option value="student">طالب/ة</option>
+<option value="teacher">معلم/ة</option>
+</select>
+<select class="filter" data-key="importance">
+<option value="">كل درجات الأهمية</option>
+<option value="urgent">عاجل</option>
+<option value="important">مهم</option>
+<option value="normal">عادي</option>
+</select>
+<select class="filter" data-key="field">
+<option value="">كل المجالات</option>
+<option value="academic">أكاديمي</option>
+<option value="facilities">المرافق</option>
+<option value="activities">الأنشطة</option>
+<option value="cafeteria">المقصف</option>
+<option value="technology">التقنية</option>
+<option value="cleanliness">النظافة</option>
+<option value="discipline">الانضباط</option>
+<option value="administration">الإدارة</option>
+<option value="other">أخرى</option>
+</select>
+<select class="filter" data-key="opinionType">
+<option value="">كل الأنواع</option>
+<option value="suggestion">اقتراح</option>
+<option value="complaint">شكوى</option>
+<option value="note">ملاحظة</option>
+<option value="praise">إشادة</option>
+</select>
+</div>
 
 
             <!-- الرأي الأول -->
 
-            <div class="opinion">
+            <div class="opinion" data-user-type="student" data-importance="important" data-field="facilities" data-opinion-type="suggestion" data-fast="1">
 
                 <div class="opinion-top">
 
@@ -369,7 +367,7 @@
 
                     <div class="detail">
                         <small>الأهمية</small>
-                        <strong>عالية</strong>
+                        <strong>مهم</strong>
                     </div>
 
                     <div class="detail">
@@ -409,7 +407,7 @@
 
             <!-- الرأي الثاني -->
 
-            <div class="opinion">
+            <div class="opinion" data-user-type="student" data-importance="normal" data-field="activities" data-opinion-type="suggestion">
 
                 <div class="opinion-top">
 
@@ -437,7 +435,7 @@
 
                     <div class="detail">
                         <small>الأهمية</small>
-                        <strong>متوسطة</strong>
+                        <strong>عادي</strong>
                     </div>
 
                     <div class="detail">
@@ -477,7 +475,7 @@
 
             <!-- الرأي الثالث -->
 
-            <div class="opinion">
+            <div class="opinion" data-user-type="teacher" data-importance="normal" data-field="other" data-opinion-type="praise">
 
                 <div class="opinion-top">
 
@@ -505,17 +503,17 @@
 
                     <div class="detail">
                         <small>الأهمية</small>
-                        <strong>منخفضة</strong>
+                        <strong>عادي</strong>
                     </div>
 
                     <div class="detail">
                         <small>المجال</small>
-                        <strong>عام</strong>
+                        <strong>أخرى</strong>
                     </div>
 
                     <div class="detail">
                         <small>النوع</small>
-                        <strong>شكر</strong>
+                        <strong>إشادة</strong>
                     </div>
 
                     <div class="detail">
@@ -547,8 +545,21 @@
     </main>
 
 <script>
-const allOpinions =
-    JSON.parse(localStorage.getItem("sawtAlMustafeedOpinions")) || [];
+const AR = {
+    userType: {student:"طالب/ة", teacher:"معلم/ة"},
+    region: {makkah:"مكة المكرمة", riyadh:"الرياض", madinah:"المدينة المنورة", eastern:"المنطقة الشرقية", asir:"عسير", qassim:"القصيم", tabuk:"تبوك", hail:"حائل", jazan:"جازان", najran:"نجران", bahah:"الباحة", jouf:"الجوف", northern:"الحدود الشمالية"},
+    importance: {normal:"عادي", important:"مهم", urgent:"عاجل"},
+    field: {academic:"أكاديمي", facilities:"المرافق", activities:"الأنشطة", cafeteria:"المقصف", technology:"التقنية", cleanliness:"النظافة", discipline:"الانضباط", administration:"الإدارة", other:"أخرى"},
+    opinionType: {suggestion:"اقتراح", complaint:"شكوى", note:"ملاحظة", praise:"إشادة"}
+};
+const ar = (k, v) => AR[k][v] || v || "—";
+
+const saved = JSON.parse(localStorage.getItem("sawtAlMustafeedOpinions")) || [];
+// حذف النسخ المكررة القديمة
+const key = o => [o.title, o.details, o.region].join("|");
+const allOpinions = saved.filter(o =>
+    !(String(o.id).startsWith("#") && saved.some(x => !String(x.id).startsWith("#") && key(x) === key(o))));
+localStorage.setItem("sawtAlMustafeedOpinions", JSON.stringify(allOpinions));
 
 const adminRegion = localStorage.getItem("adminRegion");
 
@@ -564,6 +575,8 @@ if (opinions.length > 0) {
 
         const opinionBox = document.createElement("div");
         opinionBox.className = "opinion";
+        Object.assign(opinionBox.dataset, {userType: opinion.userType, importance: opinion.importance, field: opinion.field, opinionType: opinion.opinionType});
+        if (opinion.fastIntervention) opinionBox.dataset.fast = "1";
 
          opinionBox.innerHTML = `
             <div class="opinion-top">
@@ -582,10 +595,10 @@ if (opinions.length > 0) {
 
             <div class="details">
                 <div class="detail"><small>الكاتب</small><strong>${opinion.privacy === "named" ? opinion.name : "مجهول"}</strong></div>
-                <div class="detail"><small>المنطقة</small><strong>${opinion.region}</strong></div>
-                <div class="detail"><small>الأهمية</small><strong>${opinion.importance}</strong></div>
-                <div class="detail"><small>المجال</small><strong>${opinion.field}</strong></div>
-                <div class="detail"><small>النوع</small><strong>${opinion.opinionType}</strong></div>
+                <div class="detail"><small>المنطقة</small><strong>${ar("region", opinion.region)}</strong></div>
+                <div class="detail"><small>الأهمية</small><strong>${ar("importance", opinion.importance)}</strong></div>
+                <div class="detail"><small>المجال</small><strong>${ar("field", opinion.field)}</strong></div>
+                <div class="detail"><small>النوع</small><strong>${ar("opinionType", opinion.opinionType)}</strong></div>
             </div>
 
             <div class="objection" style="display: none; margin-top: 12px; padding: 12px; background: #fff5f5; border-radius: 10px;">
@@ -623,6 +636,21 @@ if (opinions.length > 0) {
         section.appendChild(opinionBox);
     });
 }
+
+
+// التدخل السريع فوق دائمًا
+[...section.querySelectorAll(".opinion")]
+    .sort((x, y) => (y.dataset.fast ? 1 : 0) - (x.dataset.fast ? 1 : 0))
+    .forEach(box => section.appendChild(box));
+
+// تشغيل الفلاتر
+const filters = [...document.querySelectorAll(".filter")];
+filters.forEach(f => f.addEventListener("change", () => {
+    section.querySelectorAll(".opinion").forEach(box => {
+        const match = filters.every(s => !s.value || box.dataset[s.dataset.key] === s.value);
+        box.style.display = match ? "" : "none";
+    });
+}));
 
 
 function updateStatus(id, newStatus) {
